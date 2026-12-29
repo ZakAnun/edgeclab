@@ -46,6 +46,7 @@ fun CoachScreen(viewModel: CoachViewModel) {
                 Button(enabled = !state.isStreaming, onClick = viewModel::requestHint) { Text("提示") }
                 Button(enabled = !state.isStreaming, onClick = viewModel::nextQuestion) { Text("下一题") }
                 Button(enabled = !state.isStreaming, onClick = viewModel::finish) { Text("结束") }
+                Button(enabled = !state.isStreaming, onClick = { state.sessionId?.let(viewModel::resume) }) { Text("恢复") }
                 Button(enabled = state.isStreaming, onClick = viewModel::cancel) { Text("取消") }
             }
             state.hint?.let { Text("提示：$it") }

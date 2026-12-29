@@ -16,13 +16,21 @@ data class CoachSession(val session_id: String, val question: CoachQuestion)
 data class AnswerRequest(val text: String, val client_answer_id: String)
 
 @Serializable
+data class CoachCitation(val card_id: String, val field: String, val fragment: String)
+
+@Serializable
+data class CoachFeedback(val summary: String = "", val citations: List<CoachCitation> = emptyList())
+
+@Serializable
 data class CoachSessionState(
     val session_id: String,
     val state: String,
+    val question: CoachQuestion? = null,
     val question_ids: List<String> = emptyList(),
     val current_question_id: String? = null,
     val answered_count: Int = 0,
     val final_summary: String? = null,
+    val last_result: CoachFeedback? = null,
 )
 
 sealed interface CoachSseEvent {

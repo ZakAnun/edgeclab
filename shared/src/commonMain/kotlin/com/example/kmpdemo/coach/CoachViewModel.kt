@@ -100,6 +100,9 @@ class CoachViewModel(
                     _uiState.update {
                         it.copy(
                             sessionId = state.session_id,
+                            question = state.question,
+                            feedback = state.last_result?.summary ?: "",
+                            citations = state.last_result?.citations?.map { c -> CoachSseEvent.Citation(c.card_id, c.field, c.fragment) } ?: emptyList(),
                             finalSummary = state.final_summary,
                             errorMessage = null,
                         )
