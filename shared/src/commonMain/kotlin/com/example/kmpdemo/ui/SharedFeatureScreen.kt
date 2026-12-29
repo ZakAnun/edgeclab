@@ -28,6 +28,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -68,6 +69,7 @@ fun SharedFeatureScreen() {
 
     val vm = remember { SharedFeedViewModel() }
     val ui by vm.uiState.collectAsState()
+    var showCoach by remember { mutableStateOf(false) }
     var bleCatalogOpen by remember { mutableStateOf(false) }
     EnsureBleScanPermission()
 
@@ -105,6 +107,9 @@ fun SharedFeatureScreen() {
                 TopAppBar(
                     title = { Text("GitHub 公共动态 + KMP/CMP") },
                     actions = {
+                        TextButton(onClick = { showCoach = !showCoach }) {
+                            Text(if (showCoach) "返回" else "陪练")
+                        }
                         IconButton(
                             onClick = {
                                 vm.loadFeed()
@@ -124,137 +129,141 @@ fun SharedFeatureScreen() {
                     .fillMaxSize()
                     .padding(padding),
             ) {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                    ) {
-                        Column(Modifier.padding(16.dp)) {
-                            Text(greeting, style = MaterialTheme.typography.titleMedium)
-                            Spacer(Modifier.height(8.dp))
-                            Text("shopId: ${host.shopId}", style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                "userId: ${host.userId ?: "（未登录）"}",
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            Spacer(Modifier.height(12.dp))
-                            Text("Count: $count", style = MaterialTheme.typography.titleSmall)
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Button(onClick = { count = counter.increment() }) {
-                                    Text("+1")
-                                }
-                                Button(onClick = { host.openNativeOrderDetail("ORDER-DEMO-001") }) {
-                                    Text("回调宿主")
+            if (showCoach) {
+                CoachEntry()
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    item {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                        ) {
+                            Column(Modifier.padding(16.dp)) {
+                                Text(greeting, style = MaterialTheme.typography.titleMedium)
+                                Spacer(Modifier.height(8.dp))
+                                Text("shopId: ${host.shopId}", style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    "userId: ${host.userId ?: "（未登录）"}",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                Spacer(Modifier.height(12.dp))
+                                Text("Count: $count", style = MaterialTheme.typography.titleSmall)
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Button(onClick = { count = counter.increment() }) {
+                                        Text("+1")
+                                    }
+                                    Button(onClick = { host.openNativeOrderDetail("ORDER-DEMO-001") }) {
+                                        Text("回调宿主")
+                                    }
                                 }
                             }
                         }
                     }
-                }
 
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        ),
-                    ) {
-                        Column(Modifier.padding(16.dp)) {
-                            Text("蓝牙摘要（expect/actual）", style = MaterialTheme.typography.titleSmall)
-                            Spacer(Modifier.height(6.dp))
-                            if (ui.bleReadGeneration > 0) {
-                                Text(
-                                    "已重读 ${ui.bleReadGeneration} 次",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                                Spacer(Modifier.height(4.dp))
-                            }
-                            when {
-                                ui.bluetooth == null || ui.isBleRefreshing ->
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        if (ui.isBleRefreshing) {
-                                            CircularProgressIndicator(
-                                                modifier = Modifier.width(16.dp).height(16.dp),
-                                                strokeWidth = 2.dp,
+                    item {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            ),
+                        ) {
+                            Column(Modifier.padding(16.dp)) {
+                                Text("蓝牙摘要（expect/actual）", style = MaterialTheme.typography.titleSmall)
+                                Spacer(Modifier.height(6.dp))
+                                if (ui.bleReadGeneration > 0) {
+                                    Text(
+                                        "已重读 ${ui.bleReadGeneration} 次",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                    Spacer(Modifier.height(4.dp))
+                                }
+                                when {
+                                    ui.bluetooth == null || ui.isBleRefreshing ->
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            if (ui.isBleRefreshing) {
+                                                CircularProgressIndicator(
+                                                    modifier = Modifier.width(16.dp).height(16.dp),
+                                                    strokeWidth = 2.dp,
+                                                )
+                                                Spacer(Modifier.width(8.dp))
+                                            }
+                                            Text(
+                                                if (ui.isBleRefreshing) "正在重读蓝牙…" else "读取中…",
+                                                style = MaterialTheme.typography.bodySmall,
                                             )
-                                            Spacer(Modifier.width(8.dp))
                                         }
+                                    else -> {
+                                        val b = ui.bluetooth!!
                                         Text(
-                                            if (ui.isBleRefreshing) "正在重读蓝牙…" else "读取中…",
+                                            "支持硬件: ${b.adapterSupported}  已开启: ${b.isBluetoothOn}",
                                             style = MaterialTheme.typography.bodySmall,
                                         )
-                                    }
-                                else -> {
-                                    val b = ui.bluetooth!!
-                                    Text(
-                                        "支持硬件: ${b.adapterSupported}  已开启: ${b.isBluetoothOn}",
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                    Text(
-                                        "已配对数量: ${b.pairedDeviceCount}",
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                    b.firstPairedName?.let {
-                                        Text("首个设备: $it", style = MaterialTheme.typography.bodySmall)
-                                    }
-                                    b.note?.let {
-                                        Text(it, style = MaterialTheme.typography.bodySmall)
+                                        Text(
+                                            "已配对数量: ${b.pairedDeviceCount}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                        )
+                                        b.firstPairedName?.let {
+                                            Text("首个设备: $it", style = MaterialTheme.typography.bodySmall)
+                                        }
+                                        b.note?.let {
+                                            Text(it, style = MaterialTheme.typography.bodySmall)
+                                        }
                                     }
                                 }
+                                ui.bleError?.let {
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                Button(
+                                    onClick = { vm.refreshBleSummary() },
+                                    enabled = !ui.isBleRefreshing,
+                                ) {
+                                    Text("重读蓝牙")
+                                }
                             }
-                            ui.bleError?.let {
-                                Spacer(Modifier.height(4.dp))
-                                Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            Button(
-                                onClick = { vm.refreshBleSummary() },
-                                enabled = !ui.isBleRefreshing,
+                        }
+                    }
+
+                    bleLinkItems(
+                        report = ui.bleLink,
+                        catalogOpen = bleCatalogOpen,
+                        onToggleCatalog = { bleCatalogOpen = !bleCatalogOpen },
+                    )
+
+                    if (ui.isLoading && ui.events.isEmpty()) {
+                        item {
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text("重读蓝牙")
+                                CircularProgressIndicator(Modifier.width(32.dp).height(32.dp))
+                                Spacer(Modifier.width(12.dp))
+                                Text("加载 GitHub Events…")
                             }
                         }
                     }
-                }
 
-                bleLinkItems(
-                    report = ui.bleLink,
-                    catalogOpen = bleCatalogOpen,
-                    onToggleCatalog = { bleCatalogOpen = !bleCatalogOpen },
-                )
-
-                if (ui.isLoading && ui.events.isEmpty()) {
-                    item {
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            CircularProgressIndicator(Modifier.width(32.dp).height(32.dp))
-                            Spacer(Modifier.width(12.dp))
-                            Text("加载 GitHub Events…")
-                        }
+                    items(ui.events, key = { it.id }) { row ->
+                        GitHubEventRowCard(row)
                     }
-                }
 
-                items(ui.events, key = { it.id }) { row ->
-                    GitHubEventRowCard(row)
-                }
-
-                if (!ui.isLoading && ui.events.isEmpty() && ui.errorMessage == null) {
-                    item {
-                        Text(
-                            "暂无数据，点击右上角刷新",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+                    if (!ui.isLoading && ui.events.isEmpty() && ui.errorMessage == null) {
+                        item {
+                            Text(
+                                "暂无数据，点击右上角刷新",
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
                     }
                 }
             }
