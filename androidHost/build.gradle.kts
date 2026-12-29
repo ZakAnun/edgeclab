@@ -10,9 +10,14 @@ val localProperties = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
-fun deepSeekApiKey(): String {
-    val fromEnv = System.getenv("DEEPSEEK_API_KEY")
-    return if (fromEnv != null) fromEnv else localProperties.getProperty("deepseek.apiKey", "")
+fun coachBaseUrl(): String {
+    val fromEnv = System.getenv("COACH_BASE_URL")
+    return if (fromEnv != null) fromEnv else localProperties.getProperty("coach.baseUrl", "http://10.0.2.2:8000")
+}
+
+fun coachApiKey(): String {
+    val fromEnv = System.getenv("COACH_API_KEY")
+    return if (fromEnv != null) fromEnv else localProperties.getProperty("coach.apiKey", "")
 }
 
 fun javaStringLiteral(value: String): String = buildString {
@@ -38,11 +43,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-        buildConfigField(
-            "String",
-            "DEEPSEEK_API_KEY",
-            javaStringLiteral(deepSeekApiKey()),
-        )
+        buildConfigField("String", "COACH_BASE_URL", javaStringLiteral(coachBaseUrl()))
+        buildConfigField("String", "COACH_API_KEY", javaStringLiteral(coachApiKey()))
     }
     buildFeatures {
         buildConfig = true

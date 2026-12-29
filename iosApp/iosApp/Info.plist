@@ -18,8 +18,10 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
-	<key>DEEPSEEK_API_KEY</key>
-	<string>$(DEEPSEEK_API_KEY)</string>
+	<key>COACH_BASE_URL</key>
+	<string>$(COACH_BASE_URL)</string>
+	<key>COACH_API_KEY</key>
+	<string>$(COACH_API_KEY)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>LSApplicationQueriesSchemes</key>

@@ -9,7 +9,7 @@ actual fun createAssistantRouter(): CommandRouter =
             IosGemmaModel(),
             IosFunctionGemmaModel(),
         ),
-        cloud = DeepSeekCommandClient(createAppHttpClient(), CloudAccess::current),
+        cloud = CoachCommandClient(createAppHttpClient(), CloudAccess::baseUrl, CloudAccess::apiKey),
         os = DeviceOs.Ios,
         canExecute = ::commandIsExecutable,
     )

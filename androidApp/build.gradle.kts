@@ -13,9 +13,14 @@ val localProperties = Properties().apply {
 }
 
 // 环境变量优先。CI 会把 Secret 设成空字符串，这时不要回落到本机 local.properties。
-fun deepSeekApiKey(): String {
-    val fromEnv = System.getenv("DEEPSEEK_API_KEY")
-    return if (fromEnv != null) fromEnv else localProperties.getProperty("deepseek.apiKey", "")
+fun coachBaseUrl(): String {
+    val fromEnv = System.getenv("COACH_BASE_URL")
+    return if (fromEnv != null) fromEnv else localProperties.getProperty("coach.baseUrl", "http://10.0.2.2:8000")
+}
+
+fun coachApiKey(): String {
+    val fromEnv = System.getenv("COACH_API_KEY")
+    return if (fromEnv != null) fromEnv else localProperties.getProperty("coach.apiKey", "")
 }
 
 fun javaStringLiteral(value: String): String = buildString {
@@ -44,11 +49,8 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = System.getenv("RELEASE_CODE")?.toIntOrNull() ?: 1
         versionName = System.getenv("RELEASE_VERSION")?.takeIf { it.isNotBlank() } ?: "1.0"
-        buildConfigField(
-            "String",
-            "DEEPSEEK_API_KEY",
-            javaStringLiteral(deepSeekApiKey()),
-        )
+        buildConfigField("String", "COACH_BASE_URL", javaStringLiteral(coachBaseUrl()))
+        buildConfigField("String", "COACH_API_KEY", javaStringLiteral(coachApiKey()))
     }
     if (releaseStore.isNotBlank()) {
         signingConfigs {

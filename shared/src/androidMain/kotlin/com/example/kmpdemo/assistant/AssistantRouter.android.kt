@@ -12,7 +12,7 @@ actual fun createAssistantRouter(): CommandRouter {
             GemmaOnDeviceModel(context),
             FunctionGemmaOnDeviceModel(context),
         ),
-        cloud = DeepSeekCommandClient(createAppHttpClient(), CloudAccess::current),
+        cloud = CoachCommandClient(createAppHttpClient(), CloudAccess::baseUrl, CloudAccess::apiKey),
         os = DeviceOs.Android,
         canExecute = ::commandIsExecutable,
     )

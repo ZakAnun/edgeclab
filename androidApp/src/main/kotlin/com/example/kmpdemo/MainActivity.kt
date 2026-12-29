@@ -13,7 +13,7 @@ import com.example.kmpdemo.ui.SharedFeatureScreen
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        CloudAccess.install(BuildConfig.DEEPSEEK_API_KEY)
+        CloudAccess.install(BuildConfig.COACH_BASE_URL, BuildConfig.COACH_API_KEY)
         FeatureEntry.attach(FeatureLaunchConfig(shopId = "sample-shop-001", userId = "sample-user"))
         setContent {
             SharedFeatureHostContent {

@@ -20,7 +20,7 @@ class HostActivity : Activity() {
         val installButton = Button(this).apply {
             text = "方式1：install 后打开（推荐）"
             setOnClickListener {
-                CloudAccess.install(BuildConfig.DEEPSEEK_API_KEY)
+                CloudAccess.install(BuildConfig.COACH_BASE_URL, BuildConfig.COACH_API_KEY)
                 val config = hostConfig()
                 FeatureEntry.attach(
                     AndroidHostContext(
@@ -35,7 +35,7 @@ class HostActivity : Activity() {
         val intentButton = Button(this).apply {
             text = "方式2：仅 Intent 传参（不 install）"
             setOnClickListener {
-                CloudAccess.install(BuildConfig.DEEPSEEK_API_KEY)
+                CloudAccess.install(BuildConfig.COACH_BASE_URL, BuildConfig.COACH_API_KEY)
                 FeatureEntry.clear()
                 startActivity(
                     SharedFeatureActivity.createIntent(
