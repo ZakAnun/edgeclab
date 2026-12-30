@@ -42,18 +42,22 @@ fun CoachScreen(viewModel: CoachViewModel) {
                 label = { Text("你的回答") },
             )
             Row {
-                Button(enabled = !state.isStreaming, onClick = { viewModel.submitAnswer(answer) }) { Text("提交") }
-                Button(enabled = !state.isStreaming, onClick = viewModel::requestHint) { Text("提示") }
-                Button(enabled = !state.isStreaming, onClick = viewModel::nextQuestion) { Text("下一题") }
+                Button(enabled = !state.isStreaming && !state.answeredCurrent, onClick = { viewModel.submitAnswer(answer) }) { Text("提交") }
+                Button(enabled = !state.isStreaming && !state.answeredCurrent, onClick = viewModel::requestHint) { Text("提示") }
+                Button(enabled = !state.isStreaming && state.answeredCurrent, onClick = viewModel::nextQuestion) { Text("下一题") }
                 Button(enabled = !state.isStreaming, onClick = viewModel::finish) { Text("结束") }
                 Button(enabled = !state.isStreaming, onClick = { state.sessionId?.let(viewModel::resume) }) { Text("恢复") }
                 Button(enabled = state.isStreaming, onClick = viewModel::cancel) { Text("取消") }
             }
             state.hint?.let { Text("提示：$it") }
+            if (state.tools.isNotEmpty()) {
+                Text("工具：${state.tools.joinToString { "${it.name}:${it.status}" }}")
+            }
             if (state.feedback.isNotBlank()) {
                 Text("反馈：${state.feedback}")
                 state.citations.forEach { Text("引用：${it.cardId} ${it.field} ${it.fragment.take(60)}") }
             }
+            state.usage?.let { Text("用量：${it.provider} ${it.promptTokens}+${it.completionTokens} tok / ${it.latencyMs} ms") }
             state.finalSummary?.let { Text("总结：$it") }
             state.errorMessage?.let { Text("错误：$it") }
         }
