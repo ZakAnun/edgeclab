@@ -1,10 +1,10 @@
 #!/bin/sh
 # 打出可旁加载的 release APK。权重从 models/ 打进 assets。
-# DEEPSEEK_API_KEY 为空时安装包没有在线推理。
+# COACH_API_KEY 为空时安装包没有在线推理；COACH_BASE_URL 必须配置为网关地址。
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 . "$root/scripts/release-env.sh"
-check_deepseek_key
+check_coach_keys
 version=$(release_version)
 
 "$root/scripts/fetch-on-device-models.sh"
@@ -44,7 +44,8 @@ fi
 
 export ANDROID_KEYSTORE_FILE="$store"
 export ANDROID_KEY_ALIAS ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD
-export DEEPSEEK_API_KEY="${DEEPSEEK_API_KEY:-}"
+export COACH_API_KEY="${COACH_API_KEY:-}"
+export COACH_BASE_URL="${COACH_BASE_URL:-}"
 export RELEASE_VERSION="$version"
 export RELEASE_CODE="${RELEASE_CODE:-1}"
 

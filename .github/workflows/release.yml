@@ -1,7 +1,8 @@
 # 推送 v* tag，或手动指定同样格式的 tag，构建并创建 GitHub Release。
 #
 # Secret 都可以不设：
-#   DEEPSEEK_API_KEY          在线推理。留空则安装包没有在线推理，本地模型和系统命令仍可用。
+#   COACH_API_KEY             在线推理密钥。留空则安装包没有在线推理，本地模型和系统命令仍可用。
+#   COACH_BASE_URL            coach 网关地址，必须以 http(s):// 开头。
 #   HF_TOKEN                  下载权重时的 Hugging Face token。公开地址不需要。
 #   GEMMA_MODEL_URL           覆盖 Gemma 权重的下载地址。
 #   FUNCTION_GEMMA_MODEL_URL  覆盖 FunctionGemma 权重的下载地址。
@@ -36,7 +37,8 @@ concurrency:
 env:
   RELEASE_VERSION: ${{ github.event.inputs.tag || github.ref_name }}
   RELEASE_CODE: ${{ github.run_number }}
-  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+  COACH_API_KEY: ${{ secrets.COACH_API_KEY }}
+  COACH_BASE_URL: ${{ secrets.COACH_BASE_URL }}
   HF_TOKEN: ${{ secrets.HF_TOKEN }}
   GEMMA_MODEL_URL: ${{ secrets.GEMMA_MODEL_URL }}
   FUNCTION_GEMMA_MODEL_URL: ${{ secrets.FUNCTION_GEMMA_MODEL_URL }}
@@ -127,7 +129,7 @@ jobs:
               xcrun simctl install booted /path/to/kmp-demo.app
               xcrun simctl launch booted com.example.kmpdemo
 
-          权重在构建时下载并打进安装包。没有配置 DEEPSEEK_API_KEY 时，没有在线推理，本地模型和系统命令仍然可用。
+          权重在构建时下载并打进安装包。没有配置 COACH_API_KEY 时，没有在线推理，本地模型和系统命令仍然可用。
           EOF
           )
           if gh release view "$RELEASE_VERSION" >/dev/null 2>&1; then

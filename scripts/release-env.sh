@@ -1,11 +1,19 @@
 # 被 release-android.sh 和 release-ios.sh source。不要直接执行。
 
-check_deepseek_key() {
+check_coach_keys() {
   # 空字符串表示没有在线推理。非空时只接受不会打破命令行和 BuildConfig 的字符。
-  case "${DEEPSEEK_API_KEY:-}" in
+  case "${COACH_API_KEY:-}" in
     *[!A-Za-z0-9._-]*)
-      echo "DEEPSEEK_API_KEY can only contain letters, digits, '.', '_' and '-'. Leave it empty to ship without online reasoning." >&2
+      echo "COACH_API_KEY can only contain letters, digits, '.', '_' and '-'. Leave it empty to ship without online reasoning." >&2
       exit 1
+      ;;
+  esac
+  # 网关地址必须带 http(s):// 前缀。
+  case "${COACH_BASE_URL:-}" in
+    http://*|https://*) ;;
+    *)
+      echo "COACH_BASE_URL must start with http(s)://" >&2
+      return 1
       ;;
   esac
 }

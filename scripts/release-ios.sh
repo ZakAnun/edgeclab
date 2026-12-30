@@ -1,10 +1,10 @@
 #!/bin/sh
 # 打出 iOS 模拟器包。解压后用 simctl 安装，不能装到真机。
-# DEEPSEEK_API_KEY 为空时安装包没有在线推理。
+# COACH_API_KEY 为空时安装包没有在线推理；COACH_BASE_URL 必须配置为网关地址。
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 . "$root/scripts/release-env.sh"
-check_deepseek_key
+check_coach_keys
 version=$(release_version)
 
 major=$(java -version 2>&1 | sed -n 's/.* version "\([0-9][0-9]*\).*/\1/p' | head -n 1)
@@ -32,7 +32,8 @@ xcodebuild \
   CODE_SIGNING_REQUIRED=NO \
   ONLY_ACTIVE_ARCH=NO \
   SYMROOT="$symroot" \
-  DEEPSEEK_API_KEY="${DEEPSEEK_API_KEY:-}"
+  COACH_API_KEY="${COACH_API_KEY:-}" \
+  COACH_BASE_URL="${COACH_BASE_URL:-}"
 
 app=$(find "$symroot" -type d -name 'kmp-demo.app' -print -quit)
 if [ -z "$app" ] || [ ! -d "$app" ]; then
@@ -45,9 +46,14 @@ for name in gemma3-1b-it-int4.litertlm mobile-actions_q8_ekv1024.litertlm; do
     exit 1
   fi
 done
-embedded=$(/usr/libexec/PlistBuddy -c 'Print :DEEPSEEK_API_KEY' "$app/Info.plist" 2>/dev/null || true)
-if [ "$embedded" != "${DEEPSEEK_API_KEY:-}" ]; then
-  echo "iOS build did not embed DEEPSEEK_API_KEY" >&2
+embedded_key=$(/usr/libexec/PlistBuddy -c 'Print :COACH_API_KEY' "$app/Info.plist" 2>/dev/null || true)
+if [ "$embedded_key" != "${COACH_API_KEY:-}" ]; then
+  echo "iOS build did not embed COACH_API_KEY" >&2
+  exit 1
+fi
+embedded_base=$(/usr/libexec/PlistBuddy -c 'Print :COACH_BASE_URL' "$app/Info.plist" 2>/dev/null || true)
+if [ "$embedded_base" != "${COACH_BASE_URL:-}" ]; then
+  echo "iOS build did not embed COACH_BASE_URL" >&2
   exit 1
 fi
 
