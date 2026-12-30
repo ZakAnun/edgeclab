@@ -3,19 +3,22 @@
 check_coach_keys() {
   # 空字符串表示没有在线推理。非空时只接受不会打破命令行和 BuildConfig 的字符。
   case "${COACH_API_KEY:-}" in
+    '') ;;
     *[!A-Za-z0-9._-]*)
       echo "COACH_API_KEY can only contain letters, digits, '.', '_' and '-'. Leave it empty to ship without online reasoning." >&2
-      exit 1
-      ;;
-  esac
-  # 网关地址必须带 http(s):// 前缀。
-  case "${COACH_BASE_URL:-}" in
-    http://*|https://*) ;;
-    *)
-      echo "COACH_BASE_URL must start with http(s)://" >&2
       return 1
       ;;
   esac
+  # 只有配置了 COACH_API_KEY 才需要网关地址，且必须带 http(s):// 前缀。
+  if [ -n "${COACH_API_KEY:-}" ]; then
+    case "${COACH_BASE_URL:-}" in
+      http://*|https://*) ;;
+      *)
+        echo "COACH_BASE_URL must start with http(s):// when COACH_API_KEY is set." >&2
+        return 1
+        ;;
+    esac
+  fi
 }
 
 release_version() {

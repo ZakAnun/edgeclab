@@ -1,6 +1,6 @@
 #!/bin/sh
 # 打出可旁加载的 release APK。权重从 models/ 打进 assets。
-# COACH_API_KEY 为空时安装包没有在线推理；COACH_BASE_URL 必须配置为网关地址。
+# COACH_API_KEY 与 COACH_BASE_URL 同时留空时安装包没有在线推理；需要在线推理时两者都必填。
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 . "$root/scripts/release-env.sh"

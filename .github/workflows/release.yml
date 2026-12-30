@@ -1,8 +1,8 @@
 # 推送 v* tag，或手动指定同样格式的 tag，构建并创建 GitHub Release。
 #
 # Secret 都可以不设：
-#   COACH_API_KEY             在线推理密钥。留空则安装包没有在线推理，本地模型和系统命令仍可用。
-#   COACH_BASE_URL            coach 网关地址，必须以 http(s):// 开头。
+#   COACH_API_KEY             在线推理密钥。与 COACH_BASE_URL 同时留空则安装包没有在线推理，本地模型和系统命令仍可用。
+#   COACH_BASE_URL            coach 网关地址。需要在线推理时两者都必填，且必须以 http(s):// 开头。
 #   HF_TOKEN                  下载权重时的 Hugging Face token。公开地址不需要。
 #   GEMMA_MODEL_URL           覆盖 Gemma 权重的下载地址。
 #   FUNCTION_GEMMA_MODEL_URL  覆盖 FunctionGemma 权重的下载地址。
