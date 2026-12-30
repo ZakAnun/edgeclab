@@ -25,3 +25,6 @@ dist/*.zip
 dist/release.keystore
 release.keystore
 .worktrees/
+
+# 本地设计文档，不进入 git
+docs/
