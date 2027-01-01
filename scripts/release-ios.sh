@@ -35,9 +35,9 @@ xcodebuild \
   COACH_API_KEY="${COACH_API_KEY:-}" \
   COACH_BASE_URL="${COACH_BASE_URL:-}"
 
-app=$(find "$symroot" -type d -name 'kmp-demo.app' -print -quit)
+app=$(find "$symroot" -type d -name 'edgeclab.app' -print -quit)
 if [ -z "$app" ] || [ ! -d "$app" ]; then
-  echo "kmp-demo.app was not built" >&2
+  echo "edgeclab.app was not built" >&2
   exit 1
 fi
 for name in gemma3-1b-it-int4.litertlm mobile-actions_q8_ekv1024.litertlm; do
@@ -68,7 +68,7 @@ fi
 codesign --force --sign - --timestamp=none "$app"
 
 mkdir -p "$root/dist"
-out="$root/dist/kmp-demo-${version}-ios-simulator.zip"
+out="$root/dist/edgeclab-${version}-ios-simulator.zip"
 rm -f "$out"
 (
   cd "$(dirname "$app")"

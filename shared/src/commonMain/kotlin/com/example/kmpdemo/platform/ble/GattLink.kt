@@ -530,7 +530,7 @@ fun sampleBatteryPeripheral(level: Int = 73): GattDatabase = gattDatabase {
         characteristic(
             uuid = GattUuid.DEVICE_NAME,
             properties = GattProperty.READ,
-            value = "kmp-demo".encodeToByteArray(),
+            value = "edgeclab".encodeToByteArray(),
         )
         characteristic(
             uuid = GattUuid.APPEARANCE,

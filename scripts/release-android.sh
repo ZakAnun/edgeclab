@@ -73,6 +73,6 @@ for name in gemma3-1b-it-int4.litertlm mobile-actions_q8_ekv1024.litertlm; do
   fi
 done
 
-out="$root/dist/kmp-demo-${version}-android.apk"
+out="$root/dist/edgeclab-${version}-android.apk"
 cp "$apk" "$out"
 echo "android release: $out"

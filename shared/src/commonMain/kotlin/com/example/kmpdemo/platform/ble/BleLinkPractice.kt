@@ -26,7 +26,7 @@ fun runBleLinkPractice(probe: LeControllerProbe = LeControllerProbe.notScanned()
     val advertisement = AdvertisingData.build(
         listOf(
             AdvertisingData.flags(AdFlags.LE_GENERAL_DISCOVERABLE or AdFlags.BR_EDR_NOT_SUPPORTED),
-            AdvertisingData.completeLocalName("kmp-demo"),
+            AdvertisingData.completeLocalName("edgeclab"),
             AdvertisingData.complete16BitServices(GattUuid.BATTERY_SERVICE),
         ),
     )

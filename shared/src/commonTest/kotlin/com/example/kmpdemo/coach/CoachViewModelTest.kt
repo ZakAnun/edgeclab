@@ -1,4 +1,4 @@
-// kmpdemo/kmp-demo/shared/src/commonTest/kotlin/com/example/kmpdemo/coach/CoachViewModelTest.kt
+// edgeclab/shared/src/commonTest/kotlin/com/example/kmpdemo/coach/CoachViewModelTest.kt
 package com.example.kmpdemo.coach
 
 import kotlin.test.Test

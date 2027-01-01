@@ -12,7 +12,7 @@ plugins {
 // 测试：同上，commonTest + androidUnitTest
 // 发布：./gradlew publishModule
 tasks.register("publishModule") {
-    group = "kmp-demo"
+    group = "edgeclab"
     description = "发布 shared 到 mavenLocal，并把 XCFramework 拷到 dist/"
     dependsOn(":shared:publishToMavenLocal", ":shared:publishXcframeworkToDist")
 }

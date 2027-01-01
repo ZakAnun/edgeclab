@@ -100,14 +100,14 @@ android {
 publishing {
     publications.withType<MavenPublication>().configureEach {
         pom {
-            name.set("kmp-demo shared")
+            name.set("edgeclab shared")
             description.set("KMP shared logic + Compose UI module")
         }
     }
 }
 
 tasks.register<Copy>("publishXcframeworkToDist") {
-    group = "kmp-demo"
+    group = "edgeclab"
     description = "把 Release XCFramework 拷到仓库 dist/，供 iosHost 按制品接入"
     dependsOn("assembleSharedReleaseXCFramework")
     from(layout.buildDirectory.dir("XCFrameworks/release"))

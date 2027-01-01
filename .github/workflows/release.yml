@@ -69,7 +69,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: dist/kmp-demo-*-android.apk
+          path: dist/edgeclab-*-android.apk
           if-no-files-found: error
           compression-level: 0
 
@@ -94,7 +94,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ios-simulator
-          path: dist/kmp-demo-*-ios-simulator.zip
+          path: dist/edgeclab-*-ios-simulator.zip
           if-no-files-found: error
           compression-level: 0
 
@@ -115,8 +115,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          apk=$(find artifacts -type f -name 'kmp-demo-*-android.apk' -print -quit)
-          ios=$(find artifacts -type f -name 'kmp-demo-*-ios-simulator.zip' -print -quit)
+          apk=$(find artifacts -type f -name 'edgeclab-*-android.apk' -print -quit)
+          ios=$(find artifacts -type f -name 'edgeclab-*-ios-simulator.zip' -print -quit)
           if [ -z "$apk" ] || [ -z "$ios" ]; then
             echo "release assets are incomplete" >&2
             exit 1
@@ -126,7 +126,7 @@ jobs:
 
           iOS 是模拟器包，装不到真机。在 Apple Silicon 的 Mac 上解压后执行：
 
-              xcrun simctl install booted /path/to/kmp-demo.app
+              xcrun simctl install booted /path/to/edgeclab.app
               xcrun simctl launch booted com.example.kmpdemo
 
           权重在构建时下载并打进安装包。没有配置 COACH_API_KEY 时，没有在线推理，本地模型和系统命令仍然可用。

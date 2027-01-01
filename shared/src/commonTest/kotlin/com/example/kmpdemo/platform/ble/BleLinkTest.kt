@@ -25,14 +25,14 @@ class BleLinkTest {
         val bytes = AdvertisingData.build(
             listOf(
                 AdvertisingData.flags(AdFlags.LE_GENERAL_DISCOVERABLE or AdFlags.BR_EDR_NOT_SUPPORTED),
-                AdvertisingData.completeLocalName("kmp-demo"),
+                AdvertisingData.completeLocalName("edgeclab"),
                 AdvertisingData.complete16BitServices(0x180F),
                 AdvertisingData.manufacturer(0x004C, byteArrayOf(0x02)),
             ),
         )
         val parsed = AdvertisingData.parse(bytes)
         assertNull(parsed.error)
-        assertEquals("kmp-demo", parsed.localName())
+        assertEquals("edgeclab", parsed.localName())
         assertEquals(listOf(0x180F), parsed.serviceUuids16())
         assertEquals(0x004C, parsed.manufacturerCompanyId())
         assertTrue(parsed.summary().contains("Battery Service"))
