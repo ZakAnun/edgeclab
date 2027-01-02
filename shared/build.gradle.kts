@@ -10,7 +10,7 @@ plugins {
     `maven-publish`
 }
 
-group = "com.example.kmpdemo"
+group = "com.example.edgeclab"
 version = "1.0.0"
 
 kotlin {
@@ -76,7 +76,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.example.kmpdemo.shared"
+    namespace = "com.example.edgeclab.shared"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
     defaultConfig {
         minSdk = libs.versions.android.minSdk.get().toInt()

@@ -40,11 +40,11 @@ fun javaStringLiteral(value: String): String = buildString {
 val releaseStore = System.getenv("ANDROID_KEYSTORE_FILE").orEmpty()
 
 android {
-    namespace = "com.example.kmpdemo"
+    namespace = "com.example.edgeclab"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.example.kmpdemo"
+        applicationId = "com.example.edgeclab"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = System.getenv("RELEASE_CODE")?.toIntOrNull() ?: 1

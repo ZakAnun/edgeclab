@@ -127,7 +127,7 @@ jobs:
           iOS 是模拟器包，装不到真机。在 Apple Silicon 的 Mac 上解压后执行：
 
               xcrun simctl install booted /path/to/edgeclab.app
-              xcrun simctl launch booted com.example.kmpdemo
+              xcrun simctl launch booted com.example.edgeclab
 
           权重在构建时下载并打进安装包。没有配置 COACH_API_KEY 时，没有在线推理，本地模型和系统命令仍然可用。
           EOF

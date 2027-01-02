@@ -35,10 +35,10 @@ fun javaStringLiteral(value: String): String = buildString {
 }
 
 android {
-    namespace = "com.example.kmpdemo.host"
+    namespace = "com.example.edgeclab.host"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.example.kmpdemo.host"
+        applicationId = "com.example.edgeclab.host"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -65,5 +65,5 @@ kotlin {
 
 dependencies {
     // 只吃发布制品，不编译 shared 源码
-    implementation("com.example.kmpdemo:shared:1.0.0")
+    implementation("com.example.edgeclab:shared:1.0.0")
 }

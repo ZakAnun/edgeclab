@@ -126,7 +126,7 @@
     </queries>
     <application>
         <activity
-            android:name="com.example.kmpdemo.ui.SharedFeatureActivity"
+            android:name="com.example.edgeclab.ui.SharedFeatureActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.Light.NoActionBar" />
     </application>
